@@ -11,7 +11,9 @@
         "invite": "Davet Et",
         "premium": "Premium",
         "customize": "Özelleştir",
-        "close": "Kapat"
+        "close": "Kapat",
+        "menu": "Menü",
+        "language": "Dil"
     },
     "hero": {
         "eyebrow": "Sonsuza kadar ücretsiz · Kredi kartı gerekmez",
@@ -103,18 +105,110 @@
         "groups": {
             "playback": "Oynatma",
             "queue": "Kuyruk ve çalma listeleri",
-            "utility": "Sunucu ve araçlar"
+            "utility": "Sunucu ve araçlar",
+            "social": "Profil ve oyunlar"
         },
         "ctaInvite": "Beatra'yı Davet Et",
         "ctaSupport": "Destek Sunucusu",
-        "ctaVote": "Beatra'ya Oy Ver"
+        "ctaVote": "Beatra'ya Oy Ver",
+        "search": "Komut ara…",
+        "empty": "“{query}” ile eşleşen komut yok.",
+        "copied": "Kopyalandı",
+        "copy": "Kopyala",
+        "all": "Tümü",
+        "count": "{count} komut",
+        "premium": "Premium",
+        "list": {
+            "247": "7/24 modunu etkinleştir - Bot ses kanalında kalır, sürekli rastgele müzik çalar (Premium)",
+            "afk": "Botu asla ayrılmadığı bir ses kanalına yerleştir (Premium)",
+            "autojoin": "Biri girince ses kanalına katıl, kanal boşalınca ayrıl (Premium)",
+            "autoleave": "Müzik durduktan sonra botun ses kanalından ne zaman ayrılacağını ayarla (Premium)",
+            "autoplay": "Otomatik çalmayı aç/kapat",
+            "back": "Önceki şarkıyı çal",
+            "clear": "Kuyruğu temizle",
+            "effect": "Müziğe ses efektleri uygula",
+            "help": "Tüm bot komutlarını ve özelliklerini gösterir",
+            "jump": "Kuyrukta belirli bir konuma atla",
+            "language": "Sunucu dilini değiştirir",
+            "leaderboard": "En iyi kullanıcılar, sunucular ve sunucu istatistikleri sıralamasını gör",
+            "loop": "Mevcut şarkıyı veya kuyruğu tekrarla",
+            "lyrics": "Çalan şarkının sözlerini getir",
+            "match": "Zevk Eşleşmesi — senin gibi dinleyen insanları bul",
+            "nowplaying": "Şu anda çalan şarkı hakkında bilgi gösterir",
+            "pause": "Mevcut şarkıyı duraklat",
+            "play-playlist": "Çalma listesi çal — kendi listen, herkese açık bir liste veya başka platformdan bağlantı",
+            "play": "Müzik çalar - YouTube, Spotify, Apple Music, SoundCloud, Deezer, Tidal veya direkt bağlantı",
+            "playlist": "Kişisel müzik çalma listelerini yönet",
+            "playnext": "Şarkıyı kuyruğun başına ekle, mevcut şarkıdan hemen sonra çalınsın",
+            "prefix": "Sunucu komut önekini gör veya ayarla",
+            "premium": "Premium durumunu ve avantajlarını gör",
+            "privacy": "Gizlilik ayarlarını, koşulları ve gizlilik politikası bağlantılarını gör",
+            "profile": "Detaylı istatistiklerle müzik dinleme profilini gör",
+            "queue": "Mevcut müzik kuyruğunu gör",
+            "quiz": "Müzik Quiz — kısa bir klipten şarkıyı tahmin et",
+            "radio": "Dünyanın dört bir yanından canlı radyo istasyonlarına göz at ve dinle",
+            "resume": "Duraklatılan şarkıyı devam ettir",
+            "search": "Müzik ara ve seç - SoundCloud, YouTube Music, YouTube",
+            "settings": "Bot için sunucu ayarlarını yapılandır",
+            "shuffle": "Kuyruğu karıştır",
+            "skip": "Mevcut şarkıyı atla",
+            "speed": "Mevcut şarkının oynatma hızını değiştir",
+            "stop": "Müziği durdur ve kuyruğu temizle",
+            "summary": "Kişisel müzik dinleme özetini gör",
+            "volume": "Oynatma ses seviyesini ayarla",
+            "vote": "JustDiscord'da Beatra'ya oy vererek bizi destekle"
+        }
     },
     "partners": {
         "title": "Partnerler",
         "subtitle": "Çalışmaktan gurur duyduğumuz ekipler ve topluluklar.",
         "codeshare": "Geliştiricilerin projelerini paylaşabileceği, diğer geliştiricilerle bağlantı kurabileceği ve çalışmalarını birçok kategori ve dilde satabileceği ideal bir platform.",
         "productsTitle": "Codeshare Ürünleri",
-        "productsSubtitle": "Codeshare ekibi tarafından geliştirilen ve sürdürülen diğer ürünler."
+        "productsSubtitle": "Codeshare ekibi tarafından geliştirilen ve sürdürülen diğer ürünler.",
+        "products": {
+            "codeshare": {
+                "badge": "Ana ürün",
+                "tagline": "Kod ve Dijital Pazar Yeri",
+                "description": "Geliştiricilerin kaynak kodlarını, yazılım araçlarını ve geliştirici hizmetlerini yayınladığı, paylaştığı ve sattığı ana platform.",
+                "tags": [
+                    "Kod Pazarı",
+                    "Geliştirici Hizmetleri",
+                    "CLI Aracı",
+                    "Canlı Önizleme"
+                ]
+            },
+            "beatra": {
+                "badge": "Ücretsiz ve Ücretli",
+                "tagline": "Discord Müzik Botu",
+                "description": "YouTube, Spotify, Apple Music, SoundCloud ve daha fazlasından yüksek kaliteli, kesintisiz müzik çalan bir Discord müzik botu.",
+                "tags": [
+                    "7/24 Çalışma",
+                    "Ücretsiz ve Premium Planlar",
+                    "Çalma Listeleri"
+                ]
+            },
+            "sylon": {
+                "badge": "Ücretsiz ve Ücretli",
+                "tagline": "Discord Moderasyon Botu",
+                "description": "Spam ve reklam koruması, sunucu koruma otomasyonu, destek talepleri, kayıt tutma ve karşılama akışları için yapay zekâ destekli bir Discord moderasyon botu.",
+                "tags": [
+                    "Yapay Zekâ Moderasyonu",
+                    "Spam ve Reklam Koruması",
+                    "Destek Talepleri",
+                    "Sunucu Koruması"
+                ]
+            },
+            "mcstat": {
+                "badge": "Ücretsiz ve Ücretli",
+                "tagline": "Minecraft İstatistik Platformu",
+                "description": "Minecraft sunucuları için bir istatistik platformu: canlı oyuncu sayıları, sunucu durumu ve geçmiş eğilimler.",
+                "tags": [
+                    "Oyuncu Takibi",
+                    "Geçmiş Eğilimler",
+                    "Canlı Durum"
+                ]
+            }
+        }
     },
     "privacy": {
         "title": "Gizlilik Politikası",
@@ -580,5 +674,20 @@
             }
         ],
         "moreIncluded": "+{count} avantaj daha dahil"
+    },
+    "mockup": {
+        "channel": "müzik",
+        "nowPlaying": "Şimdi çalıyor",
+        "requestedBy": "İsteyen",
+        "upNext": "Sıradaki",
+        "live": "Sunucunda canlı"
+    },
+    "platforms": {
+        "eyebrow": "Dokuz kaynak, tek sıra",
+        "title": "Her yerden bağlantı yapıştır ya da sadece ara",
+        "plays": "Şuradan çalar"
+    },
+    "legal": {
+        "contents": "Bu sayfada"
     }
 }

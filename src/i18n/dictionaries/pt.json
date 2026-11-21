@@ -11,7 +11,9 @@
         "invite": "Convidar",
         "premium": "Premium",
         "customize": "Personalizar",
-        "close": "Fechar"
+        "close": "Fechar",
+        "menu": "Menu",
+        "language": "Idioma"
     },
     "hero": {
         "eyebrow": "Grátis para sempre · Sem cartão de crédito",
@@ -103,18 +105,110 @@
         "groups": {
             "playback": "Reprodução",
             "queue": "Fila e playlists",
-            "utility": "Servidor e utilitários"
+            "utility": "Servidor e utilitários",
+            "social": "Perfis e jogos"
         },
         "ctaInvite": "Convidar Beatra",
         "ctaSupport": "Servidor de suporte",
-        "ctaVote": "Votar no Beatra"
+        "ctaVote": "Votar no Beatra",
+        "search": "Buscar comandos…",
+        "empty": "Nenhum comando corresponde a “{query}”.",
+        "copied": "Copiado",
+        "copy": "Copiar",
+        "all": "Todos",
+        "count": "{count} comandos",
+        "premium": "Premium",
+        "list": {
+            "247": "Ativa o modo 24/7 - O bot fica no canal de voz e toca música aleatória sem parar (Premium)",
+            "afk": "Deixe o bot em um canal de voz do qual ele nunca sai (Premium)",
+            "autojoin": "Entra em um canal de voz quando alguém chega e sai quando ele esvazia (Premium)",
+            "autoleave": "Configura quando o bot sai do canal de voz após a música parar (Premium)",
+            "autoplay": "Ativar/desativar reprodução automática",
+            "back": "Toca a música anterior",
+            "clear": "Limpar a fila",
+            "effect": "Aplica efeitos de áudio à música",
+            "help": "Mostra todos os comandos e recursos do bot",
+            "jump": "Pula para uma posição específica da fila",
+            "language": "Altera o idioma do servidor",
+            "leaderboard": "Veja rankings de melhores usuários, servidores e estatísticas",
+            "loop": "Repete a música atual ou a fila",
+            "lyrics": "Obtenha a letra da música tocando agora",
+            "match": "Sintonia Musical: encontre quem ouve como você",
+            "nowplaying": "Mostra informações sobre a música atual",
+            "pause": "Pausa a música atual",
+            "play-playlist": "Toque uma playlist — sua, uma pública ou um link de outra plataforma",
+            "play": "Toca música - Suporta YouTube, Spotify, Apple Music, SoundCloud, Deezer, Tidal ou links diretos",
+            "playlist": "Gerencie suas playlists musicais pessoais",
+            "playnext": "Adiciona uma música ao topo da fila para tocar logo após a atual",
+            "prefix": "Veja ou defina o prefixo de comando do servidor",
+            "premium": "Veja seu status e benefícios Premium",
+            "privacy": "Veja configurações de privacidade, termos e política de privacidade",
+            "profile": "Veja seu perfil de audição musical com estatísticas detalhadas",
+            "queue": "Veja a fila de música atual",
+            "quiz": "Quiz Musical: adivinhe a música por um trecho curto",
+            "radio": "Explore e ouça rádios ao vivo de todo o mundo",
+            "resume": "Retoma a música pausada",
+            "search": "Busque e escolha música - SoundCloud, YouTube Music, YouTube",
+            "settings": "Configura as opções do servidor para o bot",
+            "shuffle": "Embaralhar a fila",
+            "skip": "Pula a música atual",
+            "speed": "Muda a velocidade de reprodução da música atual",
+            "stop": "Para a música e limpa a fila",
+            "summary": "Veja o resumo pessoal das suas músicas",
+            "volume": "Ajusta o volume de reprodução",
+            "vote": "Apoie-nos votando na Beatra no JustDiscord"
+        }
     },
     "partners": {
         "title": "Parceiros",
         "subtitle": "As equipes e comunidades com as quais temos orgulho de trabalhar.",
         "codeshare": "Uma plataforma ideal para desenvolvedores compartilharem seus projetos, se conectarem com outros desenvolvedores e venderem seu trabalho em várias categorias e idiomas.",
         "productsTitle": "Produtos da Codeshare",
-        "productsSubtitle": "Outros produtos criados e mantidos pela equipe da Codeshare."
+        "productsSubtitle": "Outros produtos criados e mantidos pela equipe da Codeshare.",
+        "products": {
+            "codeshare": {
+                "badge": "Principal",
+                "tagline": "Marketplace de código e produtos digitais",
+                "description": "A plataforma principal onde desenvolvedores publicam, compartilham e vendem seu código-fonte, ferramentas de software e serviços.",
+                "tags": [
+                    "Marketplace de código",
+                    "Serviços para desenvolvedores",
+                    "Ferramenta CLI",
+                    "Prévia ao vivo"
+                ]
+            },
+            "beatra": {
+                "badge": "Grátis e pago",
+                "tagline": "Bot de música para Discord",
+                "description": "Um bot de música para Discord que toca música de alta qualidade e sem interrupções do YouTube, Spotify, Apple Music, SoundCloud e mais.",
+                "tags": [
+                    "Online 24/7",
+                    "Planos grátis e premium",
+                    "Playlists"
+                ]
+            },
+            "sylon": {
+                "badge": "Grátis e pago",
+                "tagline": "Bot de moderação para Discord",
+                "description": "Um bot de moderação para Discord com IA: proteção contra spam e anúncios, automação de segurança, tickets, registros e boas-vindas.",
+                "tags": [
+                    "Moderação com IA",
+                    "Proteção contra spam e anúncios",
+                    "Tickets",
+                    "Proteção do servidor"
+                ]
+            },
+            "mcstat": {
+                "badge": "Grátis e pago",
+                "tagline": "Plataforma de estatísticas de Minecraft",
+                "description": "Uma plataforma de estatísticas para servidores de Minecraft: jogadores ao vivo, status do servidor e tendências históricas.",
+                "tags": [
+                    "Acompanhamento de jogadores",
+                    "Tendências históricas",
+                    "Status ao vivo"
+                ]
+            }
+        }
     },
     "privacy": {
         "title": "Política de Privacidade",
@@ -580,5 +674,20 @@
             }
         ],
         "moreIncluded": "+{count} benefícios adicionais incluídos"
+    },
+    "mockup": {
+        "channel": "música",
+        "nowPlaying": "Tocando agora",
+        "requestedBy": "Pedido por",
+        "upNext": "A seguir",
+        "live": "Ao vivo no seu servidor"
+    },
+    "platforms": {
+        "eyebrow": "Nove fontes, uma fila",
+        "title": "Cole um link de qualquer lugar ou apenas pesquise",
+        "plays": "Toca de"
+    },
+    "legal": {
+        "contents": "Nesta página"
     }
 }

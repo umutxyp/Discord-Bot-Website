@@ -1,0 +1,715 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* One theme. Neutral, slightly cool greys and a single accent: the blue of the Beatra logo.
+   `primary` is that blue as a surface (buttons), `brand` the lighter tone used for text and
+   icons on the dark page. Nothing else is coloured. */
+:root {
+    --radius: 0.625rem;
+    --background: #0a0b0d;
+    --foreground: #eceef1;
+    --card: #101216;
+    --card-foreground: #eceef1;
+    --popover: #13151a;
+    --popover-foreground: #eceef1;
+    --primary: #1f66e5;
+    --primary-foreground: #ffffff;
+    --secondary: #191b21;
+    --secondary-foreground: #eceef1;
+    --muted: #15171c;
+    --muted-foreground: #9aa1ad;
+    --accent: #1a1d23;
+    --accent-foreground: #eceef1;
+    --destructive: #e5484d;
+    --border: #23262d;
+    --input: #2b2f37;
+    --ring: #4c8dff;
+    --brand: #6aa5ff;
+    --subtle: #737a87;
+    --success: #3fb950;
+    color-scheme: dark;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-brand: var(--brand);
+    --color-subtle: var(--subtle);
+    --color-success: var(--success);
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--primary) 55%, transparent);
+        color: #fff;
+    }
+}
+
+@utility container-page {
+    width: min(72rem, 100% - 2.5rem);
+    margin-inline: auto;
+
+    @media (min-width: 640px) {
+        width: min(72rem, 100% - 4rem);
+    }
+}
+
+/* ── the logo: seven bars that play ── */
+
+.eq {
+    --size: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--size) * 0.06);
+    width: var(--size);
+    height: var(--size);
+    flex: none;
+}
+
+.eq i {
+    flex: 1;
+    height: calc(var(--h) * 100%);
+    border-radius: calc(var(--size) * 0.06);
+    background: linear-gradient(180deg, #21ccff, #2079fe 60%, #263fe4);
+    animation: eq 1.15s ease-in-out var(--d) infinite alternate;
+}
+
+.eq.still i {
+    animation: none;
+}
+
+@keyframes eq {
+    0% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(0.45);
+    }
+    100% {
+        transform: scaleY(0.85);
+    }
+}
+
+/* ── things that come into view ── */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms);
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
+}
+
+/* ── the sources, passing by ── */
+
+.marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ── the Discord window ── an illustration of the product in use, in Discord's own colours ── */
+
+.mock {
+    --m-bg: #313338;
+    --m-side: #2b2d31;
+    --m-rail: #1e1f22;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--m-bg);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+    font-size: 13px;
+    line-height: 1.45;
+    color: #dbdee1;
+    user-select: none;
+}
+
+.mock svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
+.mock-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 38px;
+    padding: 0 14px;
+    background: var(--m-rail);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.mock-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.mock-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4e5058;
+}
+
+.mock-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #f2f3f5;
+    font-weight: 600;
+}
+
+.mock-body {
+    display: grid;
+    grid-template-columns: 54px 164px minmax(0, 1fr);
+}
+
+.mock-servers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    background: var(--m-rail);
+}
+
+.mock-server {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #3a3c43;
+    color: #dbdee1;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.mock-server.active {
+    border-radius: 11px;
+    background: #111321;
+}
+
+.mock-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 8px;
+    background: var(--m-side);
+    min-width: 0;
+}
+
+.mock-guild {
+    padding: 2px 8px 10px;
+    margin-bottom: 8px;
+    color: #f2f3f5;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mock-channel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: #949ba4;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.mock-channel.active {
+    background: rgba(78, 80, 88, 0.6);
+    color: #f2f3f5;
+}
+
+.mock-channel.voice {
+    margin-top: 10px;
+    color: #f2f3f5;
+}
+
+.mock-members {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 0 0 24px;
+}
+
+.mock-members li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #b5bac1;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+.mock-bot {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #5865f2;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 15px;
+}
+
+.mock-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--c, #111321);
+    color: #1b1b1f;
+    font-weight: 700;
+    font-size: 11px;
+    flex: none;
+}
+
+.mock-avatar.speaking::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid #23a55a;
+    animation: speak 1.6s ease-in-out var(--sd, 0s) infinite;
+}
+
+@keyframes speak {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    45%,
+    60% {
+        opacity: 0;
+    }
+}
+
+.mock-avatar.big {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+}
+
+.mock-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 16px 20px;
+    min-width: 0;
+}
+
+.mock-msg {
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+}
+
+.mock-msg > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.mock-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.mock-head b {
+    color: #f2f3f5;
+    font-weight: 600;
+}
+
+.mock-head time {
+    color: #949ba4;
+    font-size: 11px;
+}
+
+.mock-slash {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #383a40;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    overflow: hidden;
+}
+
+.mock-slash b {
+    color: #c9cdfb;
+    font-weight: 600;
+}
+
+.mock-slash em {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #4e5058;
+    font-size: 11px;
+    font-style: normal;
+}
+
+.mock-typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    color: #f2f3f5;
+    border-right: 2px solid #dbdee1;
+    animation: type 1.6s steps(16) 0.9s forwards, caret 0.7s step-end 6 0.9s;
+}
+
+@keyframes type {
+    to {
+        width: 16ch;
+        border-right-color: transparent;
+    }
+}
+
+@keyframes caret {
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+.mock-reply {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: appear 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 2.8s forwards;
+}
+
+@keyframes appear {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.mock-embed {
+    display: flex;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #2079fe;
+    background: #2b2d31;
+}
+
+.mock-art {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    flex: none;
+    background: #151a33;
+}
+
+.mock-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.mock-label {
+    color: #949ba4;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.mock-track {
+    margin-top: 3px;
+    color: #00a8fc;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.mock-artist {
+    color: #b5bac1;
+    font-size: 12.5px;
+}
+
+.mock-progress {
+    position: relative;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 4px;
+    background: #4e5058;
+    overflow: hidden;
+}
+
+.mock-progress span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 32%;
+    border-radius: inherit;
+    background: #2079fe;
+    animation: play 30s linear 3.2s infinite;
+}
+
+@keyframes play {
+    from {
+        width: 32%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.mock-times {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    color: #949ba4;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+}
+
+.mock-controls {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.mock-controls span {
+    display: grid;
+    place-items: center;
+    flex: 0 1 36px;
+    min-width: 0;
+    height: 30px;
+    border-radius: 6px;
+    background: #4e5058;
+    color: #dbdee1;
+}
+
+.mock-controls .main {
+    background: #5865f2;
+    color: #fff;
+}
+
+.mock-next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    margin-top: 10px;
+    color: #b5bac1;
+    font-size: 12px;
+}
+
+.mock-next > span {
+    color: #949ba4;
+}
+
+@media (max-width: 1100px) {
+    .mock-body {
+        grid-template-columns: 50px 140px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .mock-body {
+        grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .mock-channels {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .mock-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mock-servers {
+        display: none;
+    }
+
+    .mock-art {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ── the three small pictures on the home page ── */
+
+.art-wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 72px;
+}
+
+.art-wave i {
+    width: 4px;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--brand);
+    transform: scaleY(0.2);
+    animation: wave 1.6s ease-in-out calc(var(--k) * -0.09s) infinite;
+}
+
+@keyframes wave {
+    0%,
+    100% {
+        transform: scaleY(0.18);
+    }
+    50% {
+        transform: scaleY(0.95);
+    }
+}
+
+.art-knob {
+    animation: knob 4s ease-in-out calc(var(--k) * -1.3s) infinite alternate;
+}
+
+@keyframes knob {
+    from {
+        width: calc(var(--v) - 22%);
+    }
+    to {
+        width: var(--v);
+    }
+}
+
+.art-row {
+    animation: nudge 3.6s ease-in-out calc(var(--k) * 0.25s) infinite;
+}
+
+@keyframes nudge {
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+/* ── less motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .mock-reply {
+        opacity: 1;
+        transform: none;
+    }
+
+    .mock-typed {
+        width: 16ch;
+        border-right-color: transparent;
+    }
+
+    .marquee-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+        animation: none;
+    }
+
+    .marquee-track [aria-hidden="true"] {
+        display: none;
+    }
+}

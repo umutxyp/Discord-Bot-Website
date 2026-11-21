@@ -1,58 +1,55 @@
-import { Column, Grid, Heading, Icon, Row, Text } from "@once-ui-system/core";
-import { getDictionary } from "../../../i18n/getDictionary";
-import { PREMIUM_URL } from "../../../resources/constants";
-import { PremiumTabs } from "../../../components/PremiumTabs";
+import { Icon } from "@/components/Icon";
+import { PageHead } from "@/components/PageHead";
+import { PremiumTabs } from "@/components/PremiumTabs";
+import { Reveal } from "@/components/Reveal";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { getDictionary } from "@/i18n/getDictionary";
+import { PREMIUM_URL } from "@/resources/constants";
 
 export async function generateMetadata({ params }) {
     const { locale } = await params;
     const dict = await getDictionary(locale);
-    return { title: `${dict.premium.title} - Beatra`, description: dict.premium.subtitle };
+    return { title: dict.premium.title, description: dict.premium.subtitle, alternates: { canonical: `/${locale}/premium` } };
 }
 
 export default async function Premium({ params }) {
     const { locale } = await params;
     const dict = await getDictionary(locale);
-
+    const p = dict.premium;
     return (
-        <Column fillWidth horizontal="center" gap="96" paddingY="80" paddingX="24">
-            <Column fillWidth maxWidth="xl" horizontal="center">
-                <Column horizontal="center" align="center" gap="16" maxWidth={44}>
-                    <Heading as="h1" variant="display-strong-s" align="center">{dict.premium.title}</Heading>
-                    <Text variant="body-default-l" onBackground="neutral-weak" align="center">{dict.premium.subtitle}</Text>
-                </Column>
-            </Column>
+        <>
+            <PageHead title={p.title} subtitle={p.subtitle} />
+            <section className="container-page">
+                <PremiumTabs premium={p} ctaUrl={PREMIUM_URL} />
+            </section>
 
-            <PremiumTabs premium={dict.premium} ctaUrl={PREMIUM_URL} />
-
-            <Column fillWidth maxWidth="xl" gap="32" marginBottom="24" horizontal="center">
-                <Column fillWidth gap="12" horizontal="center" align="center" style={{ paddingTop: 33, paddingBottom: 28 }}>
-                    <Heading as="h2" variant="display-strong-xs" align="center">{dict.premium.comparisonTitle}</Heading>
-                    <Text variant="body-default-m" onBackground="neutral-weak" align="center" maxWidth={36}>{dict.premium.comparisonSubtitle}</Text>
-                </Column>
-                <Grid columns="4" gap="16" m={{ columns: 2 }} s={{ columns: 1 }}>
-                    {dict.premium.highlights.map((item) => (
-                        <Column key={item.title} background="surface" border="neutral-alpha-weak" radius="l" padding="20" gap="12">
-                            <Row center width={2.5} height={2.5} radius="m" background="brand-alpha-weak" border="brand-alpha-medium">
-                                <Icon name={item.icon} size="s" onBackground="brand-medium" />
-                            </Row>
-                            <Heading as="h3" variant="heading-strong-s">{item.title}</Heading>
-                            <Text variant="body-default-s" onBackground="neutral-weak">{item.description}</Text>
-                        </Column>
+            <section className="container-page pt-24 md:pt-32">
+                <Reveal className="max-w-2xl">
+                    <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{p.comparisonTitle}</h2>
+                    <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.comparisonSubtitle}</p>
+                </Reveal>
+                <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                    {p.highlights.map((item, i) => (
+                        <Reveal key={item.title} delay={i * 80}>
+                            <Icon name={item.icon} className="size-5 text-brand" />
+                            <h3 className="mt-4 font-medium">{item.title}</h3>
+                            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{item.description}</p>
+                        </Reveal>
                     ))}
-                </Grid>
-            </Column>
+                </div>
+            </section>
 
-            <Column fillWidth maxWidth="xl" background="surface" border="neutral-alpha-weak" radius="l" padding="32" gap="20">
-                <Heading as="h2" variant="display-strong-xs">{dict.premium.faqTitle}</Heading>
-                <Grid columns="2" gap="20" m={{ columns: 1 }}>
-                    {dict.premium.faq.map((item) => (
-                        <Column key={item.question} gap="8">
-                            <Text variant="heading-strong-s">{item.question}</Text>
-                            <Text variant="body-default-s" onBackground="neutral-weak">{item.answer}</Text>
-                        </Column>
+            <section className="container-page grid gap-10 pt-24 md:pt-32 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+                <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{p.faqTitle}</h2>
+                <Accordion type="single" collapsible defaultValue="faq-0" className="border-t">
+                    {p.faq.map((item, i) => (
+                        <AccordionItem key={item.question} value={`faq-${i}`}>
+                            <AccordionTrigger className="py-5 text-base">{item.question}</AccordionTrigger>
+                            <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">{item.answer}</AccordionContent>
+                        </AccordionItem>
                     ))}
-                </Grid>
-            </Column>
-        </Column>
+                </Accordion>
+            </section>
+        </>
     );
 }

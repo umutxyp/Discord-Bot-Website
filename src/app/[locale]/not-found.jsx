@@ -1,35 +1,31 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Column, Button, Heading, Text } from "@once-ui-system/core";
-import { defaultLocale, locales } from "../../i18n/config";
-import en from "../../i18n/dictionaries/en.json";
-import tr from "../../i18n/dictionaries/tr.json";
-import es from "../../i18n/dictionaries/es.json";
-import pt from "../../i18n/dictionaries/pt.json";
-import fr from "../../i18n/dictionaries/fr.json";
-import de from "../../i18n/dictionaries/de.json";
-import ru from "../../i18n/dictionaries/ru.json";
+import { LinkButton } from "@/components/LinkButton";
+import { Logo } from "@/components/Logo";
+import { defaultLocale, locales } from "@/i18n/config";
+import de from "@/i18n/dictionaries/de.json";
+import en from "@/i18n/dictionaries/en.json";
+import es from "@/i18n/dictionaries/es.json";
+import fr from "@/i18n/dictionaries/fr.json";
+import pt from "@/i18n/dictionaries/pt.json";
+import ru from "@/i18n/dictionaries/ru.json";
+import tr from "@/i18n/dictionaries/tr.json";
 
 const dictionaries = { en, tr, es, pt, fr, de, ru };
 
 export default function NotFound() {
-    const pathname = usePathname();
-    const segment = pathname.split("/")[1];
+    const segment = (usePathname() || "/").split("/")[1];
     const locale = locales.includes(segment) ? segment : defaultLocale;
     const dict = dictionaries[locale];
-
     return (
-        <Column fillWidth horizontal="center" paddingY="104" paddingX="24">
-            <Column horizontal="center" gap="16" maxWidth={32} align="center">
-                <Heading as="h1" variant="display-strong-xl" align="center">{dict.notFound.title}</Heading>
-                <Text variant="body-default-l" onBackground="neutral-weak" align="center">
-                    {dict.notFound.message}
-                </Text>
-                <Button href={`/${locale}`} arrowIcon marginTop="8">
-                    {dict.notFound.button}
-                </Button>
-            </Column>
-        </Column>
+        <section className="container-page flex flex-col items-start py-28 md:py-40" data-lost>
+            <Logo size={40} />
+            <h1 className="mt-8 text-7xl font-semibold tracking-tight md:text-8xl">{dict.notFound.title}</h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{dict.notFound.message}</p>
+            <LinkButton href={`/${locale}`} size="lg" className="mt-9 h-11 px-6">
+                {dict.notFound.button}
+            </LinkButton>
+        </section>
     );
 }

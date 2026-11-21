@@ -11,7 +11,9 @@
         "invite": "Invite",
         "premium": "Premium",
         "customize": "Customize",
-        "close": "Close"
+        "close": "Close",
+        "menu": "Menu",
+        "language": "Language"
     },
     "hero": {
         "eyebrow": "Free forever · No credit card",
@@ -103,18 +105,110 @@
         "groups": {
             "playback": "Playback",
             "queue": "Queue & playlists",
-            "utility": "Server & utility"
+            "utility": "Server & utility",
+            "social": "Profiles & games"
         },
         "ctaInvite": "Invite Beatra",
         "ctaSupport": "Support Server",
-        "ctaVote": "Vote Beatra"
+        "ctaVote": "Vote Beatra",
+        "search": "Search commands…",
+        "empty": "No command matches “{query}”.",
+        "copied": "Copied",
+        "copy": "Copy",
+        "all": "All",
+        "count": "{count} commands",
+        "premium": "Premium",
+        "list": {
+            "247": "Enable 24/7 mode - Bot stays in voice channel and plays random music continuously (Premium)",
+            "afk": "Park the bot in a voice channel it never leaves (Premium)",
+            "autojoin": "Join a voice channel when someone enters, leave when it empties (Premium)",
+            "autoleave": "Configure when the bot leaves the voice channel after music stops (Premium)",
+            "autoplay": "Toggle autoplay mode",
+            "back": "Play the previous song",
+            "clear": "Clear the queue",
+            "effect": "Apply audio effects to the music",
+            "help": "Shows all bot commands and features",
+            "jump": "Jump to a specific position in the queue",
+            "language": "Changes server language",
+            "leaderboard": "View top users, top servers, and server stats leaderboards",
+            "loop": "Loop the current song or queue",
+            "lyrics": "Get lyrics for the currently playing song",
+            "match": "Taste Match — find people who listen like you",
+            "nowplaying": "Shows information about currently playing song",
+            "pause": "Pause the current song",
+            "play-playlist": "Play a playlist — yours, a public one, or a link from another platform",
+            "play": "Plays music - Supports YouTube, Spotify, Apple Music, SoundCloud, Deezer, Tidal or direct links",
+            "playlist": "Manage your personal music playlists",
+            "playnext": "Add a song to the top of the queue so it plays right after the current one",
+            "prefix": "View or set the server command prefix",
+            "premium": "View your Premium status and benefits",
+            "privacy": "View privacy settings, terms, and privacy policy links",
+            "profile": "View your music listening profile with detailed statistics",
+            "queue": "View the current music queue",
+            "quiz": "Music Quiz — guess the song from a short clip",
+            "radio": "Browse and stream live radio stations from around the world",
+            "resume": "Resume the paused song",
+            "search": "Search and select music - SoundCloud, YouTube Music, YouTube",
+            "settings": "Configure server settings for the bot",
+            "shuffle": "Shuffle the queue",
+            "skip": "Skip the current song",
+            "speed": "Change the playback speed of the current song",
+            "stop": "Stop the music and clear the queue",
+            "summary": "View your personal music listening summary",
+            "volume": "Adjust the playback volume",
+            "vote": "Support us by voting for Beatra on JustDiscord"
+        }
     },
     "partners": {
         "title": "Partners",
         "subtitle": "The teams and communities we're proud to work with.",
         "codeshare": "An ideal platform for developers to share their projects, connect with other developers, and sell their work across many categories and languages.",
         "productsTitle": "Codeshare Products",
-        "productsSubtitle": "Other products built and maintained by the Codeshare team."
+        "productsSubtitle": "Other products built and maintained by the Codeshare team.",
+        "products": {
+            "codeshare": {
+                "badge": "Flagship",
+                "tagline": "Code & Digital Marketplace",
+                "description": "The main platform where developers publish, share, and sell their source code, software tools, and developer services.",
+                "tags": [
+                    "Code Marketplace",
+                    "Developer Services",
+                    "CLI Tool",
+                    "Live Preview"
+                ]
+            },
+            "beatra": {
+                "badge": "Free & Paid",
+                "tagline": "Discord Music Bot",
+                "description": "A Discord music bot that plays high-quality, uninterrupted music from YouTube, Spotify, Apple Music, SoundCloud and more.",
+                "tags": [
+                    "24/7 Uptime",
+                    "Free & Premium Plans",
+                    "Playlists"
+                ]
+            },
+            "sylon": {
+                "badge": "Free & Paid",
+                "tagline": "Discord Moderation Bot",
+                "description": "An AI-powered Discord moderation bot for spam and ad protection, server guard automation, tickets, logging, and welcome flows.",
+                "tags": [
+                    "AI Moderation",
+                    "Spam & Ad Protection",
+                    "Tickets",
+                    "Server Guard"
+                ]
+            },
+            "mcstat": {
+                "badge": "Free & Paid",
+                "tagline": "Minecraft Statistics Platform",
+                "description": "A statistics platform for Minecraft servers: live player counts, server status, and historical trends.",
+                "tags": [
+                    "Player Tracking",
+                    "Historical Trends",
+                    "Live Status"
+                ]
+            }
+        }
     },
     "privacy": {
         "title": "Privacy Policy",
@@ -580,5 +674,20 @@
             }
         ],
         "moreIncluded": "+{count} more benefits included"
+    },
+    "mockup": {
+        "channel": "music",
+        "nowPlaying": "Now playing",
+        "requestedBy": "Requested by",
+        "upNext": "Up next",
+        "live": "Live in your server"
+    },
+    "platforms": {
+        "eyebrow": "Nine sources, one queue",
+        "title": "Paste a link from anywhere, or just search",
+        "plays": "Plays from"
+    },
+    "legal": {
+        "contents": "On this page"
     }
 }

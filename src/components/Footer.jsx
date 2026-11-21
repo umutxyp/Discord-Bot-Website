@@ -1,104 +1,100 @@
-import { Row, Column, Text, SmartLink, IconButton, Media } from "@once-ui-system/core";
-import {
-    DISCORD_URL,
-    GITHUB_URL,
-    VOTE_URL,
-    INVITE_URL,
-    YOUTUBE_URL,
-    TWITTER_URL,
-    INSTAGRAM_URL
-} from "../resources/constants";
+import Link from "next/link";
+import { SiDiscord, SiGithub, SiInstagram, SiX, SiYoutube } from "react-icons/si";
+import { DISCORD_URL, GITHUB_URL, INSTAGRAM_URL, INVITE_URL, TWITTER_URL, VOTE_URL, YOUTUBE_URL } from "@/resources/constants";
+import { Logo } from "./Logo";
+
+function FooterLink({ href, children }) {
+    const cls = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+    return /^https?:\/\//.test(href) ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+            {children}
+        </a>
+    ) : (
+        <Link href={href} className={cls}>
+            {children}
+        </Link>
+    );
+}
 
 export function Footer({ locale, dict }) {
-    const year = new Date().getFullYear();
-
-    const linkColumns = [
+    const f = dict.footer;
+    const columns = [
+        { title: f.bot.title, links: [[f.bot.invite, INVITE_URL], [f.bot.vote, VOTE_URL], [f.bot.support, DISCORD_URL]] },
         {
-            title: dict.footer.bot.title,
+            title: f.site.title,
             links: [
-                { label: dict.footer.bot.invite, href: INVITE_URL },
-                { label: dict.footer.bot.vote, href: VOTE_URL },
-                { label: dict.footer.bot.support, href: DISCORD_URL }
+                [dict.nav.commands, `/${locale}/commands`],
+                [dict.nav.premium, `/${locale}/premium`],
+                [dict.nav.partners, `/${locale}/partners`],
+                [f.site.github, GITHUB_URL]
             ]
         },
-        {
-            title: dict.footer.site.title,
-            links: [
-                { label: dict.nav.commands, href: `/${locale}/commands` },
-                { label: dict.nav.premium, href: `/${locale}/premium` },
-                { label: dict.nav.partners, href: `/${locale}/partners` },
-                { label: dict.footer.site.github, href: GITHUB_URL }
-            ]
-        },
-        {
-            title: dict.footer.legal.title,
-            links: [
-                { label: dict.footer.legal.tos, href: `/${locale}/tos` },
-                { label: dict.footer.legal.privacy, href: `/${locale}/privacy` }
-            ]
-        }
+        { title: f.legal.title, links: [[f.legal.tos, `/${locale}/tos`], [f.legal.privacy, `/${locale}/privacy`]] }
     ];
-
     const socials = [
-        { icon: "discord", href: DISCORD_URL, label: "Discord" },
-        { icon: "github", href: GITHUB_URL, label: "GitHub" },
-        { icon: "youtube", href: YOUTUBE_URL, label: "YouTube" },
-        { icon: "twitter", href: TWITTER_URL, label: "X" },
-        { icon: "instagram", href: INSTAGRAM_URL, label: "Instagram" }
+        [SiDiscord, DISCORD_URL, "Discord"],
+        [SiGithub, GITHUB_URL, "GitHub"],
+        [SiYoutube, YOUTUBE_URL, "YouTube"],
+        [SiX, TWITTER_URL, "X"],
+        [SiInstagram, INSTAGRAM_URL, "Instagram"]
     ];
+    const [before, after] = f.credit.split("{name}");
 
     return (
-        <Row as="footer" fillWidth horizontal="center" paddingY="40" className="site-footer">
-            <Column fillWidth maxWidth="xl" paddingX="24" gap="40" className="site-footer-inner">
-                <Row fillWidth gap="40" s={{ direction: "column" }} className="site-footer-main">
-                    <Column gap="12" maxWidth={22} className="site-footer-brand">
-                        <Row gap="8" vertical="center">
-                            <Media src="/img/logo-192.png" alt="Beatra" width={2} height={2} radius="m" style={{ flexShrink: 0 }} />
-                            <Text variant="heading-strong-s" onBackground="neutral-strong">Beatra</Text>
-                        </Row>
-                        <Text variant="body-default-s" onBackground="neutral-weak">
-                            {dict.footer.description}
-                        </Text>
-                        <Row gap="12" wrap className="site-footer-socials">
-                            {socials.map((social) => (
-                                <IconButton
-                                    key={social.label}
-                                    href={social.href}
-                                    icon={social.icon}
-                                    tooltip={social.label}
-                                    variant="secondary"
-                                />
-                            ))}
-                        </Row>
-                    </Column>
-
-                    <Row fillWidth gap="40" horizontal="end" s={{ horizontal: "start" }} className="site-footer-links">
-                        {linkColumns.map((col) => (
-                            <Column key={col.title} gap="12" minWidth={10} className="site-footer-column">
-                                <Text variant="label-default-s" onBackground="neutral-medium">{col.title}</Text>
-                                <Column gap="8">
-                                    {col.links.map((link) => (
-                                        <SmartLink key={link.label} href={link.href}>
-                                            <Text variant="body-default-s" onBackground="neutral-weak">{link.label}</Text>
-                                        </SmartLink>
-                                    ))}
-                                </Column>
-                            </Column>
+        <footer className="mt-24 border-t md:mt-32">
+            <div className="container-page grid gap-12 py-14 md:grid-cols-[1.2fr_2fr]">
+                <div>
+                    <Link href={`/${locale}`} className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
+                        <Logo size={24} still />
+                        Beatra
+                    </Link>
+                    <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{f.description}</p>
+                    <div className="mt-6 flex gap-4">
+                        {socials.map(([Glyph, href, label]) => (
+                            <a
+                                key={label}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={label}
+                                className="text-subtle transition-colors hover:text-foreground"
+                            >
+                                <Glyph className="size-[18px]" aria-hidden="true" />
+                            </a>
                         ))}
-                    </Row>
-                </Row>
-
-                <Row fillWidth horizontal="between" vertical="center" gap="16" s={{ direction: "column", horizontal: "center" }} className="site-footer-bottom">
-                    <Text variant="body-default-s" onBackground="neutral-weak">
-                        © {year} <SmartLink href="https://beatra.app">Beatra</SmartLink>
-                    </Text>
-                    <Text variant="body-default-s" onBackground="neutral-weak">
-                        {dict.footer.credit.split("{name}")[0]}
-                        <SmartLink href="https://codeshare.me">Codeshare</SmartLink>
-                        {dict.footer.credit.split("{name}")[1]}
-                    </Text>
-                </Row>
-            </Column>
-        </Row>
+                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+                    {columns.map((column) => (
+                        <div key={column.title}>
+                            <h3 className="text-sm font-medium">{column.title}</h3>
+                            <ul className="mt-4 space-y-3">
+                                {column.links.map(([label, href]) => (
+                                    <li key={label}>
+                                        <FooterLink href={href}>{label}</FooterLink>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div className="border-t">
+                <div className="container-page flex flex-col gap-3 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+                    <span>© {new Date().getFullYear()} Beatra</span>
+                    <span className="flex items-center gap-2">
+                        <i className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                        {f.status}
+                    </span>
+                    <span>
+                        {before}
+                        <a href="https://codeshare.me" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-foreground">
+                            Codeshare
+                        </a>
+                        {after}
+                    </span>
+                </div>
+            </div>
+        </footer>
     );
 }

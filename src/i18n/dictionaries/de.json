@@ -11,7 +11,9 @@
         "invite": "Einladen",
         "premium": "Premium",
         "customize": "Anpassen",
-        "close": "Schließen"
+        "close": "Schließen",
+        "menu": "Menü",
+        "language": "Sprache"
     },
     "hero": {
         "eyebrow": "Für immer kostenlos · Keine Kreditkarte nötig",
@@ -103,18 +105,110 @@
         "groups": {
             "playback": "Wiedergabe",
             "queue": "Warteschlange & Playlists",
-            "utility": "Server & Werkzeuge"
+            "utility": "Server & Werkzeuge",
+            "social": "Profile & Spiele"
         },
         "ctaInvite": "Beatra einladen",
         "ctaSupport": "Support-Server",
-        "ctaVote": "Für Beatra abstimmen"
+        "ctaVote": "Für Beatra abstimmen",
+        "search": "Befehle durchsuchen…",
+        "empty": "Kein Befehl passt zu „{query}“.",
+        "copied": "Kopiert",
+        "copy": "Kopieren",
+        "all": "Alle",
+        "count": "{count} Befehle",
+        "premium": "Premium",
+        "list": {
+            "247": "24/7-Modus aktivieren – Bot bleibt im Sprachkanal und spielt durchgehend Zufallsmusik (Premium)",
+            "afk": "Den Bot in einem Sprachkanal parken, den er nie verlässt (Premium)",
+            "autojoin": "Einem Sprachkanal beitreten, wenn jemand kommt, und gehen, wenn er leer ist (Premium)",
+            "autoleave": "Legt fest, wann der Bot den Sprachkanal nach der Musik verlässt (Premium)",
+            "autoplay": "Autoplay-Modus umschalten",
+            "back": "Vorherigen Song abspielen",
+            "clear": "Warteschlange leeren",
+            "effect": "Audioeffekte auf die Musik anwenden",
+            "help": "Zeigt alle Bot-Befehle und Funktionen",
+            "jump": "Zu einer bestimmten Position in der Warteschlange springen",
+            "language": "Ändert die Serversprache",
+            "leaderboard": "Top-Nutzer, Top-Server und Server-Statistik-Ranglisten anzeigen",
+            "loop": "Aktuellen Song oder Warteschlange wiederholen",
+            "lyrics": "Songtext des aktuellen Songs abrufen",
+            "match": "Geschmacks-Match – finde Leute, die so hören wie du",
+            "nowplaying": "Zeigt Infos zum aktuell gespielten Song",
+            "pause": "Aktuellen Song pausieren",
+            "play-playlist": "Playlist abspielen — deine, eine öffentliche oder ein Link von einer anderen Plattform",
+            "play": "Spielt Musik – unterstützt YouTube, Spotify, Apple Music, SoundCloud, Deezer, Tidal oder Direktlinks",
+            "playlist": "Verwalte deine persönlichen Musik-Playlists",
+            "playnext": "Song an den Anfang der Warteschlange setzen, damit er als Nächstes läuft",
+            "prefix": "Server-Befehlspräfix anzeigen oder festlegen",
+            "premium": "Zeigt deinen Premium-Status und Vorteile",
+            "privacy": "Datenschutzeinstellungen, AGB und Datenschutzrichtlinie anzeigen",
+            "profile": "Zeigt dein Musikhörprofil mit detaillierten Statistiken",
+            "queue": "Aktuelle Musik-Warteschlange anzeigen",
+            "quiz": "Musik-Quiz – errate den Song anhand eines kurzen Clips",
+            "radio": "Durchsuche und höre Live-Radiosender aus aller Welt",
+            "resume": "Pausierten Song fortsetzen",
+            "search": "Musik suchen und auswählen – SoundCloud, YouTube Music, YouTube",
+            "settings": "Servereinstellungen für den Bot konfigurieren",
+            "shuffle": "Warteschlange mischen",
+            "skip": "Aktuellen Song überspringen",
+            "speed": "Wiedergabegeschwindigkeit des aktuellen Songs ändern",
+            "stop": "Musik stoppen und Warteschlange leeren",
+            "summary": "Zeigt deine persönliche Musik-Zusammenfassung",
+            "volume": "Wiedergabelautstärke anpassen",
+            "vote": "Unterstütze uns mit deiner Stimme für Beatra auf JustDiscord"
+        }
     },
     "partners": {
         "title": "Partner",
         "subtitle": "Die Teams und Communities, mit denen wir stolz zusammenarbeiten.",
         "codeshare": "Eine ideale Plattform für Entwickler, um ihre Projekte zu teilen, sich mit anderen Entwicklern zu vernetzen und ihre Arbeit in vielen Kategorien und Sprachen zu verkaufen.",
         "productsTitle": "Codeshare-Produkte",
-        "productsSubtitle": "Weitere Produkte, die vom Codeshare-Team entwickelt und gepflegt werden."
+        "productsSubtitle": "Weitere Produkte, die vom Codeshare-Team entwickelt und gepflegt werden.",
+        "products": {
+            "codeshare": {
+                "badge": "Flaggschiff",
+                "tagline": "Marktplatz für Code & digitale Produkte",
+                "description": "Die Hauptplattform, auf der Entwickler ihren Quellcode, ihre Software-Tools und ihre Dienstleistungen veröffentlichen, teilen und verkaufen.",
+                "tags": [
+                    "Code-Marktplatz",
+                    "Entwickler-Dienste",
+                    "CLI-Tool",
+                    "Live-Vorschau"
+                ]
+            },
+            "beatra": {
+                "badge": "Kostenlos & kostenpflichtig",
+                "tagline": "Discord-Musikbot",
+                "description": "Ein Discord-Musikbot, der hochwertige, unterbrechungsfreie Musik von YouTube, Spotify, Apple Music, SoundCloud und mehr abspielt.",
+                "tags": [
+                    "24/7 online",
+                    "Kostenlose & Premium-Pläne",
+                    "Playlists"
+                ]
+            },
+            "sylon": {
+                "badge": "Kostenlos & kostenpflichtig",
+                "tagline": "Discord-Moderationsbot",
+                "description": "Ein KI-gestützter Discord-Moderationsbot: Schutz vor Spam und Werbung, automatischer Serverschutz, Tickets, Protokolle und Begrüßungen.",
+                "tags": [
+                    "KI-Moderation",
+                    "Spam- & Werbeschutz",
+                    "Tickets",
+                    "Serverschutz"
+                ]
+            },
+            "mcstat": {
+                "badge": "Kostenlos & kostenpflichtig",
+                "tagline": "Minecraft-Statistikplattform",
+                "description": "Eine Statistikplattform für Minecraft-Server: Live-Spielerzahlen, Serverstatus und historische Trends.",
+                "tags": [
+                    "Spieler-Tracking",
+                    "Historische Trends",
+                    "Live-Status"
+                ]
+            }
+        }
     },
     "privacy": {
         "title": "Datenschutzerklärung",
@@ -580,5 +674,20 @@
             }
         ],
         "moreIncluded": "+{count} weitere Vorteile enthalten"
+    },
+    "mockup": {
+        "channel": "musik",
+        "nowPlaying": "Läuft gerade",
+        "requestedBy": "Gewünscht von",
+        "upNext": "Als Nächstes",
+        "live": "Live auf deinem Server"
+    },
+    "platforms": {
+        "eyebrow": "Neun Quellen, eine Warteschlange",
+        "title": "Füge einen Link von überall ein oder suche einfach",
+        "plays": "Spielt von"
+    },
+    "legal": {
+        "contents": "Auf dieser Seite"
     }
 }

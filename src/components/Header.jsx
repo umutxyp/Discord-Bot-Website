@@ -1,138 +1,101 @@
 "use client";
 
+import { Menu } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Row, Column, ToggleButton, Button, IconButton, SmartLink, Text, Line, Media, Icon } from "@once-ui-system/core";
+import { SiDiscord } from "react-icons/si";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { DISCORD_URL, INVITE_URL } from "@/resources/constants";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { StyleCustomizer } from "./StyleCustomizer";
-import { INVITE_URL, DISCORD_URL } from "../resources/constants";
+import { LinkButton } from "./LinkButton";
+import { Logo } from "./Logo";
 
 export function Header({ locale, dict }) {
     const pathname = usePathname();
     const [open, setOpen] = useState(false);
 
-    useEffect(() => {
-        setOpen(false);
-    }, [pathname]);
-
-    const navItems = [
-        { key: "home", href: `/${locale}`, icon: "home", label: dict.nav.home },
-        { key: "commands", href: `/${locale}/commands`, icon: "terminal", label: dict.nav.commands },
-        { key: "premium", href: `/${locale}/premium`, icon: "sparkles", label: dict.nav.premium },
-        { key: "partners", href: `/${locale}/partners`, icon: "star", label: dict.nav.partners }
+    const links = [
+        { href: `/${locale}`, label: dict.nav.home },
+        { href: `/${locale}/commands`, label: dict.nav.commands },
+        { href: `/${locale}/premium`, label: dict.nav.premium },
+        { href: `/${locale}/partners`, label: dict.nav.partners },
+        { href: DISCORD_URL, label: dict.nav.support, external: true }
     ];
+    const isActive = (href) => (href === `/${locale}` ? pathname === href : pathname.startsWith(href));
+
+    // the menu closes when the page changes
+    useEffect(() => setOpen(false), [pathname]);
+
+    const item = (link, className) =>
+        link.external ? (
+            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
+                {link.label}
+            </a>
+        ) : (
+            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className={className}>
+                {link.label}
+            </Link>
+        );
 
     return (
-        <>
-            <Row
-                as="header"
-                position="sticky"
-                top="0"
-                zIndex={9}
-                fillWidth
-                horizontal="center"
-                background="page"
-                borderBottom="neutral-alpha-weak"
-                paddingY="12"
-                className="site-header"
-            >
-                <Row fillWidth maxWidth="xl" horizontal="between" vertical="center" paddingX="24" className="site-header-inner">
-                    <SmartLink href={`/${locale}`} unstyled>
-                        <Row gap="8" vertical="center">
-                            <Media
-                                src="/img/logo-192.png"
-                                alt="Beatra"
-                                width={2.5}
-                                height={2.5}
-                                radius="m"
-                                style={{ flexShrink: 0 }}
-                            />
-                            <Text variant="heading-strong-s" onBackground="neutral-strong">Beatra</Text>
-                        </Row>
-                    </SmartLink>
+        <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+            <div className="container-page flex h-16 items-center gap-8">
+                <Link href={`/${locale}`} className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
+                    <Logo size={26} />
+                    Beatra
+                </Link>
 
-                    <Row gap="4" s={{ hide: true }} vertical="center" className="header-nav">
-                        {navItems.map((item) => (
-                            <SmartLink
-                                key={item.key}
-                                href={item.href}
-                                unstyled
-                                className={`header-nav-link${pathname === item.href ? " active" : ""}`}
-                            >
-                                <Icon name={item.icon} size="xs" />
-                                <Text variant="label-default-s">{item.label}</Text>
-                            </SmartLink>
-                        ))}
-                        <SmartLink href={DISCORD_URL} unstyled className="header-nav-link">
-                            <Icon name="lifebuoy" size="xs" />
-                            <Text variant="label-default-s">{dict.nav.support}</Text>
-                        </SmartLink>
-                    </Row>
+                <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+                    {links.map((link) =>
+                        item(link, "text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground")
+                    )}
+                </nav>
 
-                    <Row gap="12" vertical="center" className="site-header-actions">
-                        <StyleCustomizer label={dict.nav.customize} closeLabel={dict.nav.close} />
-                        <Row s={{ hide: true }}>
-                            <LanguageSwitcher locale={locale} />
-                        </Row>
-                        <Row s={{ hide: true }}>
-                            <Button href={INVITE_URL} prefixIcon="discord" size="m">
-                                {dict.nav.invite}
-                            </Button>
-                        </Row>
-                        <Row hide s={{ hide: false }}>
-                            <IconButton
-                                icon={open ? "close" : "menu"}
-                                variant="secondary"
-                                onClick={() => setOpen(!open)}
-                            />
-                        </Row>
-                    </Row>
-                </Row>
-            </Row>
-
-            {open && (
-                <Column
-                    hide
-                    s={{ hide: false }}
-                    fillWidth
-                    position="fixed"
-                    top="0"
-                    left="0"
-                    zIndex={8}
-                    background="page"
-                    borderBottom="neutral-alpha-weak"
-                    padding="16"
-                    paddingTop="80"
-                    gap="8"
-                    overflowY="auto"
-                    className="mobile-nav-panel"
-                    style={{ height: "100dvh" }}
-                >
-                    {navItems.map((item) => (
-                        <ToggleButton
-                            key={item.key}
-                            href={item.href}
-                            label={item.label}
-                            prefixIcon={item.icon}
-                            selected={pathname === item.href}
-                            fillWidth
-                            horizontal="start"
-                        />
-                    ))}
-                    <ToggleButton
-                        href={DISCORD_URL}
-                        label={dict.nav.support}
-                        prefixIcon="lifebuoy"
-                        fillWidth
-                        horizontal="start"
-                    />
-                    <Line background="neutral-alpha-medium" />
-                    <LanguageSwitcher locale={locale} />
-                    <Button href={INVITE_URL} prefixIcon="discord" fillWidth>
+                <div className="ml-auto flex items-center gap-1.5">
+                    <LanguageSwitcher locale={locale} label={dict.nav.language} />
+                    <LinkButton href={INVITE_URL} size="sm" className="hidden lg:inline-flex">
+                        <SiDiscord />
                         {dict.nav.invite}
-                    </Button>
-                </Column>
-            )}
-        </>
+                    </LinkButton>
+
+                    <Sheet open={open} onOpenChange={setOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="ghost" size="icon-sm" className="lg:hidden" aria-label={dict.nav.menu}>
+                                <Menu />
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="right" className="w-[min(20rem,86vw)] gap-0" onOpenAutoFocus={(event) => event.preventDefault()}>
+                            <SheetHeader className="border-b">
+                                <SheetTitle className="flex items-center gap-2.5">
+                                    <Logo size={22} still />
+                                    Beatra
+                                </SheetTitle>
+                                <SheetDescription className="sr-only">{dict.nav.menu}</SheetDescription>
+                            </SheetHeader>
+                            <nav aria-label="Mobile" className="flex flex-col px-2 py-3" id="mobile-menu">
+                                {links.map((link) =>
+                                    item(
+                                        link,
+                                        cn(
+                                            "rounded-md px-3 py-2.5 text-[15px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                                            "aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                                        )
+                                    )
+                                )}
+                            </nav>
+                            <div className="mt-auto border-t p-4">
+                                <LinkButton href={INVITE_URL} className="w-full" size="lg">
+                                    <SiDiscord />
+                                    {dict.nav.invite}
+                                </LinkButton>
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+                </div>
+            </div>
+        </header>
     );
 }

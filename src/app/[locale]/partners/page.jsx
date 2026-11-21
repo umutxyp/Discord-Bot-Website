@@ -1,110 +1,58 @@
-import { Column, Row, Grid, Card, Media, Tag, Heading, Text } from "@once-ui-system/core";
-import { getDictionary } from "../../../i18n/getDictionary";
+import { ArrowUpRight } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { Reveal } from "@/components/Reveal";
+import { getDictionary } from "@/i18n/getDictionary";
 
 export async function generateMetadata({ params }) {
     const { locale } = await params;
     const dict = await getDictionary(locale);
-    return { title: `${dict.partners.title} — Beatra`, description: dict.partners.subtitle };
+    return { title: dict.partners.title, description: dict.partners.subtitle, alternates: { canonical: `/${locale}/partners` } };
 }
 
+// Where each product lives; what is said about it comes from the dictionary of the page's language.
 const products = [
-    {
-        name: "Codeshare",
-        href: "https://codeshare.me",
-        logo: "/img/products/codeshare.png",
-        badge: "Flagship",
-        tagline: "Code & Digital Marketplace",
-        description:
-            "The main platform where developers publish, share, and sell their source code, software tools, and developer services.",
-        tags: ["Code Marketplace", "Developer Services", "CLI Tool", "Live Preview"]
-    },
-    {
-        name: "Beatra",
-        href: "https://beatra.app",
-        logo: "/img/products/beatra.png",
-        badge: "Free & Paid",
-        tagline: "Discord Music Bot",
-        description:
-            "A powerful Discord music bot that lets you play high-quality, uninterrupted music from YouTube, Spotify, and SoundCloud.",
-        tags: ["24/7 Uptime", "Free & Premium Plans", "Playlist Support"]
-    },
-    {
-        name: "Sylon",
-        href: "https://sylon.app",
-        logo: "/img/products/sylon.png",
-        badge: "Free & Paid",
-        tagline: "Discord Moderation Bot",
-        description:
-            "An AI-powered Discord moderation bot for spam and ad protection, server guard automation, tickets, logging, and welcome flows.",
-        tags: ["AI Moderation", "Spam & Ad Protection", "Tickets", "Server Guard"]
-    },
-    {
-        name: "McStat",
-        href: "https://mcstat.org",
-        logo: "/img/products/mcstat.png",
-        badge: "Free & Paid",
-        tagline: "Minecraft Statistics Platform",
-        description:
-            "A comprehensive statistics and analytics platform for Minecraft servers — live player counts, TPS values, server status, and historical trends.",
-        tags: ["10s Refresh Rate", "TPS & Player Tracking", "Historical Trends"]
-    }
+    { key: "codeshare", name: "Codeshare", href: "https://codeshare.me", logo: "/img/products/codeshare.png" },
+    { key: "beatra", name: "Beatra", href: "https://beatra.app", logo: "/img/products/beatra.png" },
+    { key: "sylon", name: "Sylon", href: "https://sylon.app", logo: "/img/products/sylon.png" },
+    { key: "mcstat", name: "McStat", href: "https://mcstat.org", logo: "/img/products/mcstat.png" }
 ];
 
 export default async function Partners({ params }) {
     const { locale } = await params;
     const dict = await getDictionary(locale);
-
     return (
-        <Column fillWidth horizontal="center" paddingY="64" paddingX="24" gap="64">
-            <Column horizontal="center" gap="12" maxWidth={32} align="center">
-                <Heading as="h1" variant="display-strong-s" align="center">{dict.partners.title}</Heading>
-                <Text variant="body-default-m" onBackground="neutral-weak" align="center">{dict.partners.subtitle}</Text>
-            </Column>
-
-            <Column fillWidth maxWidth="l" gap="32">
-                <Grid columns="2" gap="20" s={{ columns: 1 }}>
-                    {products.map((product) => (
-                        <Card
-                            key={product.name}
-                            href={product.href}
-                            fillWidth
-                            direction="column"
-                            gap="16"
-                            background="surface"
-                            border="neutral-alpha-weak"
-                            radius="l"
-                            padding="24"
-                        >
-                            <Row gap="16" vertical="center">
-                                <Media
-                                    src={product.logo}
-                                    alt={`${product.name} logo`}
-                                    width={3.5}
-                                    height={3.5}
-                                    radius="m"
-                                    objectFit="cover"
-                                    style={{ flexShrink: 0 }}
-                                />
-                                <Column gap="2">
-                                    <Row gap="8" vertical="center" wrap>
-                                        <Text variant="heading-strong-s">{product.name}</Text>
-                                        <Tag size="s" variant="brand">{product.badge}</Tag>
-                                    </Row>
-                                    <Text variant="body-default-s" onBackground="brand-medium">{product.tagline}</Text>
-                                </Column>
-                            </Row>
-                            <Text variant="body-default-s" onBackground="neutral-weak">
-                                {product.description}
-                            </Text>
-                            <Row gap="8" wrap>
-                                {product.tags.map((tag) => (
-                                    <Tag key={tag} size="s" variant="neutral">{tag}</Tag>
-                                ))}
-                            </Row>
-                        </Card>
-                    ))}
-                </Grid>
-            </Column>
-        </Column>
+        <>
+            <PageHead title={dict.partners.title} subtitle={dict.partners.subtitle} />
+            <section className="container-page grid gap-6 md:grid-cols-2">
+                {products.map((product, i) => {
+                    const copy = dict.partners.products[product.key];
+                    return (
+                        <Reveal key={product.key} delay={i * 80} className="flex">
+                            <a
+                                href={product.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-partner
+                                className="group flex w-full flex-col rounded-xl border bg-card p-7 transition-colors hover:border-input hover:bg-accent/40"
+                            >
+                                <div className="flex items-center gap-4">
+                                    <img src={product.logo} alt="" width={44} height={44} loading="lazy" className="size-11 rounded-lg object-cover" />
+                                    <div className="min-w-0">
+                                        <h2 className="font-medium">{product.name}</h2>
+                                        <p className="text-sm text-muted-foreground">{copy.tagline}</p>
+                                    </div>
+                                    <ArrowUpRight
+                                        className="ml-auto size-5 shrink-0 self-start text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                                        aria-hidden="true"
+                                    />
+                                </div>
+                                <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">{copy.description}</p>
+                                <p className="mt-auto pt-6 text-sm text-subtle">{copy.tags.join("  ·  ")}</p>
+                            </a>
+                        </Reveal>
+                    );
+                })}
+            </section>
+        </>
     );
 }

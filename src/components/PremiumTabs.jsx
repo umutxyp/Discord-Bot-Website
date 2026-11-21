@@ -1,82 +1,79 @@
 "use client";
 
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { Button, Column, Grid, Heading, Icon, Row, Tag, Text } from "@once-ui-system/core";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
+import { LinkButton } from "./LinkButton";
+
+function Plan({ plan, premium, ctaUrl, visible }) {
+    const [all, setAll] = useState(false);
+    const list = all ? plan.features : plan.features.slice(0, visible);
+    const more = plan.features.length - visible;
+    return (
+        <Card className={cn("gap-0 py-0", plan.featured && "border-primary")} data-plan>
+            <CardHeader className="gap-1 px-7 pt-7">
+                {/* the line is kept on every card so that names, prices and buttons sit level */}
+                <p className="mb-1 min-h-4 text-xs font-medium text-brand">{plan.featured ? plan.badge : ""}</p>
+                <CardTitle className="text-xl">{plan.name}</CardTitle>
+                <CardDescription>{plan.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="px-7 pb-7">
+                <p className="mt-6 flex items-baseline gap-1.5">
+                    <span className="text-4xl font-semibold tracking-tight">{plan.price}</span>
+                    <span className="text-sm text-muted-foreground">{premium.perMonth}</span>
+                </p>
+                <LinkButton href={ctaUrl} size="lg" variant={plan.featured ? "default" : "outline"} className="mt-6 w-full">
+                    {plan.cta}
+                    <ArrowRight />
+                </LinkButton>
+                <ul className="mt-7 space-y-3 border-t pt-7 text-sm" data-features>
+                    {list.map((feature) => (
+                        <li key={feature} className="flex gap-3 leading-relaxed text-muted-foreground">
+                            <Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />
+                            {feature}
+                        </li>
+                    ))}
+                </ul>
+                {more > 0 && !all && (
+                    <button
+                        type="button"
+                        onClick={() => setAll(true)}
+                        data-more
+                        className="mt-5 flex cursor-pointer items-center gap-1.5 text-sm text-brand underline-offset-4 hover:underline"
+                    >
+                        {premium.moreIncluded.replace("{count}", more)}
+                        <ChevronDown className="size-4" aria-hidden="true" />
+                    </button>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
 
 export function PremiumTabs({ premium, ctaUrl }) {
-    const [active, setActive] = useState(premium.categories[0].key);
-    const activeCategory = premium.categories.find((category) => category.key === active) || premium.categories[0];
-    const visibleFeatureCount = activeCategory.key === "personal" ? 8 : 6;
-
+    const categories = premium.categories;
     return (
-        <Column fillWidth maxWidth="xl" gap="36" paddingY="24">
-            <Row gap="6" wrap horizontal="center" className="premium-tabs" role="tablist" aria-label={premium.title}>
-                {premium.categories.map((category) => (
-                    <button
-                        key={category.key}
-                        type="button"
-                        role="tab"
-                        aria-selected={category.key === active}
-                        className={`premium-tab${category.key === active ? " active" : ""}`}
-                        onClick={() => setActive(category.key)}
-                    >
+        <Tabs defaultValue={categories[0].key} className="gap-0">
+            <TabsList aria-label={premium.title} className="h-auto w-full sm:w-fit">
+                {categories.map((category) => (
+                    <TabsTrigger key={category.key} value={category.key} className="h-9 px-4 whitespace-normal sm:whitespace-nowrap" data-tab={category.key}>
                         {category.label}
-                    </button>
+                    </TabsTrigger>
                 ))}
-            </Row>
-
-            <Column fillWidth gap="12" horizontal="center" align="center" style={{ paddingTop: 27, paddingBottom: 35 }}>
-                <Heading as="h2" variant="display-strong-xs" align="center">{activeCategory.title}</Heading>
-                <Text variant="body-default-m" onBackground="neutral-weak" align="center" maxWidth={42}>{activeCategory.subtitle}</Text>
-            </Column>
-
-            <Grid
-                columns="3"
-                gap="24"
-                fillWidth
-                m={{ columns: 1 }}
-                className={`premium-plan-grid premium-plan-grid-${activeCategory.key}`}
-            >
-                {activeCategory.plans.map((plan) => (
-                    <Column
-                        key={plan.name}
-                        className={`premium-plan-card premium-plan-card-${activeCategory.key}`}
-                        background="surface"
-                        border="neutral-alpha-weak"
-                        radius="l"
-                        padding="32"
-                    >
-                        <Column gap="12" className="premium-plan-main">
-                            <Row fillWidth horizontal="between" vertical="start" gap="16" className="premium-plan-heading-row">
-                                <Column gap="4" className="premium-plan-copy">
-                                    {plan.kicker && <Text variant="label-default-s" onBackground="brand-medium">{plan.kicker}</Text>}
-                                    <Heading as="h3" variant="display-strong-xs" className="premium-plan-name">{plan.name}</Heading>
-                                    <Text variant="body-default-s" onBackground="neutral-weak" className="premium-plan-description">{plan.description}</Text>
-                                </Column>
-                                {plan.badge && <Tag size="s" variant="brand">{plan.badge}</Tag>}
-                            </Row>
-                            <Row gap="8" vertical="end" className="premium-plan-price">
-                                <Text variant="display-strong-m">{plan.price}</Text>
-                                <Text variant="body-default-m" onBackground="neutral-weak">{premium.perMonth}</Text>
-                            </Row>
-                        </Column>
-
-                        <Button href={ctaUrl} prefixIcon={plan.ctaIcon || "sparkles"} size="l" arrowIcon fillWidth className="premium-plan-button">
-                            {plan.cta}
-                        </Button>
-
-                        <Column gap="10" className="premium-plan-features">
-                            {plan.features.slice(0, visibleFeatureCount).map((feature) => (
-                                <Row key={feature} gap="10" vertical="start">
-                                    <Icon name="sparkles" size="xs" onBackground="brand-medium" marginTop="2" />
-                                    <Text variant="body-default-m" onBackground="neutral-weak">{feature}</Text>
-                                </Row>
-                            ))}
-                        </Column>
-
-                    </Column>
-                ))}
-            </Grid>
-        </Column>
+            </TabsList>
+            {categories.map((category) => (
+                <TabsContent key={category.key} value={category.key} className="rise mt-12">
+                    <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{category.title}</h2>
+                    <p className="mt-3 max-w-2xl text-muted-foreground">{category.subtitle}</p>
+                    <div className={cn("mt-10 grid items-start gap-6", category.plans.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2 lg:max-w-4xl")}>
+                        {category.plans.map((plan) => (
+                            <Plan key={plan.name} plan={plan} premium={premium} ctaUrl={ctaUrl} visible={category.key === "personal" ? 8 : 6} />
+                        ))}
+                    </div>
+                </TabsContent>
+            ))}
+        </Tabs>
     );
 }
